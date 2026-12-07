@@ -1,3 +1,321 @@
 
-*{box-sizing:border-box}body{margin:0;background:#f4f5fa;color:#20243b;font:17px/1.6 system-ui,sans-serif}main{max-width:820px;margin:auto;padding:32px 20px}header{border-bottom:1px solid #d5d8e4;margin-bottom:24px}h1{font-size:clamp(26px,5vw,38px);line-height:1.2}h2{font-size:23px}small{color:#51566c}section{background:white;border:1px solid #d5d8e4;border-radius:18px;padding:clamp(18px,4vw,32px)}.thought{background:#f0ebff;border-left:5px solid #6342ac;padding:18px;border-radius:6px}button{font:inherit;cursor:pointer;border:1px solid #a6a9ba;border-radius:10px;padding:12px 16px;background:white;color:#20243b;text-align:left}button:hover:not(:disabled){background:#eee9ff}button:focus-visible{outline:3px solid #166b9b;outline-offset:4px}button:disabled{cursor:default}#options{display:grid;gap:10px}button.primary{background:#533398;color:white;border:0;margin-top:16px}button.correct{border:2px solid #176a48;background:#e9f8ef}button.incorrect{border:2px solid #a03a38;background:#fff0ef}progress{width:100%;accent-color:#6342ac;height:12px}#feedback:not(:empty){padding:14px;background:#f4f5fa;border-radius:8px;margin-top:16px}footer{font-size:13px;color:#51566c;margin-top:24px}
-[hidden]{display:none!important}
+/* Global Design System */
+
+:root {
+    --primary: #533398;
+    --primary-dark: #35236b;
+    --primary-light: #f0ebff;
+    --secondary: #2563a6;
+    --background: #f3f5fb;
+    --surface: #ffffff;
+    --text: #20243b;
+    --muted: #51566c;
+    --border: #d5d8e4;
+    --success: #176a48;
+    --error: #a03a38;
+    --radius: 20px;
+    --shadow: 0 8px 30px rgba(53, 35, 107, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font: 16px/1.7 system-ui, sans-serif;
+}
+
+/* Main Layout */
+
+main {
+    max-width: 1000px;
+    margin: auto;
+    padding: 32px 24px;
+}
+
+/* Header */
+
+header {
+    background: linear-gradient(
+        135deg,
+        #35236b,
+        #533398,
+        #2563a6
+    );
+    color: white;
+    padding: clamp(24px, 5vw, 48px);
+    border-radius: var(--radius);
+    margin-bottom: 28px;
+    box-shadow: var(--shadow);
+}
+
+header small {
+    color: #e5ddff;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
+
+h1 {
+    font-size: clamp(28px, 5vw, 42px);
+    line-height: 1.2;
+    margin: 18px 0;
+}
+
+header p {
+    color: #f0ebff;
+    margin-bottom: 0;
+    max-width: 700px;
+}
+
+/* Typography */
+
+h2 {
+    font-size: clamp(22px, 3vw, 28px);
+    line-height: 1.4;
+    margin-top: 0;
+}
+
+h3 {
+    color: var(--primary);
+    font-size: 19px;
+    margin-top: 28px;
+}
+
+/* Content Cards */
+
+section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: clamp(20px, 4vw, 36px);
+    box-shadow: var(--shadow);
+}
+
+/* Welcome Screen */
+
+#welcome ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+}
+
+#welcome li {
+    position: relative;
+    background: #f4f0ff;
+    border: 1px solid #e4dcfa;
+    border-radius: 12px;
+    padding: 14px 16px 14px 44px;
+}
+
+#welcome li::before {
+    content: "✓";
+    position: absolute;
+    left: 16px;
+    color: var(--primary);
+    font-weight: bold;
+}
+
+/* Simulation Progress */
+
+#status {
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+progress {
+    width: 100%;
+    height: 12px;
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #e3e0ed;
+    accent-color: var(--primary);
+    margin-bottom: 20px;
+}
+
+progress::-webkit-progress-bar {
+    background: #e3e0ed;
+    border-radius: 20px;
+}
+
+progress::-webkit-progress-value {
+    background: linear-gradient(
+        90deg,
+        #533398,
+        #2563a6
+    );
+    border-radius: 20px;
+}
+
+progress::-moz-progress-bar {
+    background: var(--primary);
+    border-radius: 20px;
+}
+
+/* Scenario and Automatic Thought */
+
+.thought {
+    background: var(--primary-light);
+    border-left: 5px solid var(--primary);
+    padding: 22px;
+    border-radius: 10px;
+    font-size: 18px;
+    font-style: italic;
+}
+
+#question {
+    font-weight: 600;
+    margin-top: 24px;
+}
+
+/* Interactive Buttons */
+
+button {
+    font: inherit;
+    cursor: pointer;
+    border: 1px solid #a6a9ba;
+    border-radius: 12px;
+    padding: 15px 20px;
+    background: white;
+    color: var(--text);
+    text-align: left;
+    transition:
+        background 0.2s,
+        border-color 0.2s,
+        transform 0.2s,
+        box-shadow 0.2s;
+}
+
+button:hover:not(:disabled) {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+button:focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 4px;
+}
+
+button:disabled {
+    cursor: default;
+}
+
+/* Primary Action Buttons */
+
+button.primary {
+    background: var(--primary);
+    color: white;
+    border: none;
+    font-weight: 600;
+    padding: 14px 28px;
+    margin-top: 20px;
+    box-shadow: 0 4px 12px rgba(83, 51, 152, 0.2);
+}
+
+button.primary:hover:not(:disabled) {
+    background: var(--primary-dark);
+}
+
+button.primary:disabled {
+    opacity: 0.65;
+}
+
+#start {
+    width: 100%;
+    text-align: center;
+}
+
+/* Answer Options */
+
+#options {
+    display: grid;
+    gap: 12px;
+}
+
+button.correct {
+    border: 2px solid var(--success);
+    background: #e9f8ef;
+    color: #145638;
+}
+
+button.incorrect {
+    border: 2px solid var(--error);
+    background: #fff0ef;
+    color: #842c2a;
+}
+
+/* Learning Feedback */
+
+#feedback:not(:empty) {
+    padding: 18px;
+    background: #edf3fc;
+    border-left: 4px solid var(--secondary);
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+/* Footer */
+
+footer {
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 28px;
+    padding: 16px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 600px) {
+
+    main {
+        padding: 16px;
+    }
+
+    header {
+        padding: 24px;
+    }
+
+    section {
+        padding: 20px;
+    }
+
+    button.primary {
+        width: 100%;
+        text-align: center;
+    }
+
+    .thought {
+        padding: 16px;
+        font-size: 16px;
+    }
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    button:hover:not(:disabled) {
+        transform: none;
+    }
+}
+
+/* Hidden Elements */
+
+[hidden] {
+    display: none !important;
+}
