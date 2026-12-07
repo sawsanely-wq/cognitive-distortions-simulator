@@ -1,0 +1,56 @@
+[
+  {
+    "title": "The exam result",
+    "scenario": "Maya receives 72% on an exam after studying hard.",
+    "thought": "If I don't get an A, I'm a complete failure.",
+    "choices": [
+      "Mind reading",
+      "All-or-nothing thinking",
+      "Personalization"
+    ],
+    "answer": 1,
+    "explanation": "All-or-nothing thinking treats performance as either perfect or worthless, ignoring the middle ground.",
+    "alternatives": [
+      "I must get an A next time or give up.",
+      "The exam was meaningless.",
+      "I did not reach my goal, but I can learn from my mistakes and improve."
+    ],
+    "balanced": 2
+  },
+  {
+    "title": "The unanswered message",
+    "scenario": "Daniel sends a message to a classmate and receives no reply that afternoon.",
+    "thought": "She must think I'm annoying.",
+    "choices": [
+      "Mind reading",
+      "Overgeneralization",
+      "All-or-nothing thinking"
+    ],
+    "answer": 0,
+    "explanation": "Mind reading assumes another person's thoughts without sufficient evidence.",
+    "alternatives": [
+      "There may be several reasons she hasn't replied; I don't know yet.",
+      "She definitely dislikes me.",
+      "Nobody will ever want to talk to me."
+    ],
+    "balanced": 0
+  },
+  {
+    "title": "The presentation",
+    "scenario": "Alex notices a small mistake while preparing a class presentation.",
+    "thought": "I'll ruin the whole presentation and everyone will remember it forever.",
+    "choices": [
+      "Personalization",
+      "Discounting the positive",
+      "Catastrophizing"
+    ],
+    "answer": 2,
+    "explanation": "Catastrophizing predicts an extreme negative outcome without adequately considering more likely possibilities.",
+    "alternatives": [
+      "I should never present again.",
+      "A small mistake may happen, but I can prepare and recover if needed.",
+      "I must guarantee that nothing goes wrong."
+    ],
+    "balanced": 1
+  }
+]
