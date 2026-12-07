@@ -1,3 +1,4 @@
+
 [
   {
     "title": "The exam result",
@@ -52,5 +53,131 @@
       "I must guarantee that nothing goes wrong."
     ],
     "balanced": 1
+  },
+  {
+    "title": "The unsuccessful interview",
+    "scenario": "Sarah attends her first job interview but does not receive an offer.",
+    "thought": "I failed this interview, so I will never succeed in any interview.",
+    "choices": [
+      "Emotional reasoning",
+      "Overgeneralization",
+      "Mental filtering"
+    ],
+    "answer": 1,
+    "explanation": "Overgeneralization draws a broad conclusion about future experiences based on a single event.",
+    "alternatives": [
+      "One unsuccessful interview does not determine my future opportunities.",
+      "There is no point in applying for another job.",
+      "Every employer will reject me."
+    ],
+    "balanced": 0
+  },
+  {
+    "title": "The group assignment",
+    "scenario": "Omar's group receives a lower grade than expected on a collaborative assignment.",
+    "thought": "It is entirely my fault that the group received a low grade.",
+    "choices": [
+      "Labeling",
+      "Mind reading",
+      "Personalization"
+    ],
+    "answer": 2,
+    "explanation": "Personalization involves assuming excessive personal responsibility for an outcome influenced by multiple factors.",
+    "alternatives": [
+      "I am responsible for everything that went wrong.",
+      "Several factors contributed to the grade, and I can reflect on my own contribution.",
+      "My group members are entirely responsible."
+    ],
+    "balanced": 1
+  },
+  {
+    "title": "The unfamiliar classroom",
+    "scenario": "Emma feels anxious before participating in a new university seminar.",
+    "thought": "I feel incompetent, so I must actually be incompetent.",
+    "choices": [
+      "Emotional reasoning",
+      "Catastrophizing",
+      "Overgeneralization"
+    ],
+    "answer": 0,
+    "explanation": "Emotional reasoning treats feelings as factual evidence, even when objective evidence may suggest otherwise.",
+    "alternatives": [
+      "My anxiety proves that I cannot participate.",
+      "I should avoid every unfamiliar situation.",
+      "Feeling anxious does not mean I lack ability. I can participate despite my discomfort."
+    ],
+    "balanced": 2
+  },
+  {
+    "title": "The research feedback",
+    "scenario": "Liam receives several positive comments and one critical comment on his research proposal.",
+    "thought": "The only thing that matters is the negative comment.",
+    "choices": [
+      "Personalization",
+      "Mental filtering",
+      "Should statements"
+    ],
+    "answer": 1,
+    "explanation": "Mental filtering involves focusing selectively on negative information while overlooking other relevant aspects of an experience.",
+    "alternatives": [
+      "I can consider both the positive feedback and the areas that need improvement.",
+      "The criticism makes all the positive comments irrelevant.",
+      "I should ignore all feedback."
+    ],
+    "balanced": 0
+  },
+  {
+    "title": "The academic achievement",
+    "scenario": "Noah receives a high grade on a difficult assignment after spending several days preparing.",
+    "thought": "My success does not count. I was just lucky.",
+    "choices": [
+      "All-or-nothing thinking",
+      "Catastrophizing",
+      "Discounting the positive"
+    ],
+    "answer": 2,
+    "explanation": "Discounting the positive involves dismissing positive experiences or achievements rather than recognizing their significance.",
+    "alternatives": [
+      "My achievements are never meaningful.",
+      "Luck may play a role, but my preparation and effort also contributed to this result.",
+      "The assignment must have been too easy."
+    ],
+    "balanced": 1
+  },
+  {
+    "title": "The demanding schedule",
+    "scenario": "Sophia struggles to balance her university studies, part-time work, and personal responsibilities.",
+    "thought": "I should always complete everything perfectly and never need help.",
+    "choices": [
+      "Should statements",
+      "Mind reading",
+      "Mental filtering"
+    ],
+    "answer": 0,
+    "explanation": "Should statements impose rigid and unrealistic expectations on oneself or others, often creating unnecessary pressure.",
+    "alternatives": [
+      "Needing help means I am weak.",
+      "I must work harder regardless of my limitations.",
+      "I can set realistic priorities, accept limitations, and ask for support when needed."
+    ],
+    "balanced": 2
+  },
+  {
+    "title": "The missed deadline",
+    "scenario": "James forgets to submit an assignment before the deadline.",
+    "thought": "I am a useless person.",
+    "choices": [
+      "Emotional reasoning",
+      "Labeling",
+      "Personalization"
+    ],
+    "answer": 1,
+    "explanation": "Labeling assigns a global negative identity to a person based on a specific behavior or mistake.",
+    "alternatives": [
+      "Missing a deadline was a mistake, not a definition of who I am.",
+      "This mistake proves that I am worthless.",
+      "I will never be responsible enough."
+    ],
+    "balanced": 0
   }
 ]
