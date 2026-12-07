@@ -1,1 +1,98 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cognitive Distortions Simulator</title><link rel="stylesheet" href="style.css"></head><body><main><header><small>PSYCHOLOGY • INTERACTIVE LEARNING LAB</small><h1>Cognitive Distortions Simulator</h1><p>Recognize unhelpful thinking patterns and practice balanced alternatives.</p></header><p id="status"></p><progress id="progress" max="6" value="0" aria-label="Activity progress"></progress><section><h2 id="heading" tabindex="-1"></h2><p id="scenario"></p><p id="thought" class="thought"></p><p id="question"></p><div id="options" role="group" aria-labelledby="question"></div><div id="feedback" role="status" aria-live="polite"></div><button id="next" class="primary" hidden>Continue</button></section><footer>Educational practice only — not a diagnostic or therapeutic tool.</footer></main><script src="script.js" defer></script></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cognitive Distortions Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<main>
+
+    <header>
+        <small>PSYCHOLOGY • INTERACTIVE LEARNING LAB</small>
+        <h1>Cognitive Distortions Simulator</h1>
+        <p>Recognize unhelpful thinking patterns and practice balanced alternatives.</p>
+    </header>
+
+    <!-- Welcome Screen -->
+    <section id="welcome">
+
+        <h2>Welcome to the Psychology Learning Lab</h2>
+
+        <p>
+            Explore common cognitive distortions through realistic
+            scenarios and practice developing balanced thoughts.
+        </p>
+
+        <h3>Learning Objectives</h3>
+
+        <p>By the end of this simulation, you will be able to:</p>
+
+        <ul>
+            <li>Identify common cognitive distortions.</li>
+            <li>Analyze automatic negative thoughts.</li>
+            <li>Differentiate between distorted thinking patterns.</li>
+            <li>Select balanced alternative thoughts.</li>
+        </ul>
+
+        <h3>Activity Instructions</h3>
+
+        <p>
+            Read each scenario, identify the cognitive distortion,
+            and select the most balanced alternative thought.
+        </p>
+
+        <p><strong>Estimated duration:</strong> 5–10 minutes</p>
+
+        <button id="start" class="primary">
+            Start Simulation
+        </button>
+
+    </section>
+
+    <!-- Simulation Screen -->
+    <div id="simulation" hidden>
+
+        <p id="status"></p>
+
+        <progress id="progress" max="6" value="0"
+            aria-label="Activity progress">
+        </progress>
+
+        <section>
+            <h2 id="heading" tabindex="-1"></h2>
+
+            <p id="scenario"></p>
+
+            <p id="thought" class="thought"></p>
+
+            <p id="question"></p>
+
+            <div id="options" role="group"
+                aria-labelledby="question">
+            </div>
+
+            <div id="feedback" role="status"
+                aria-live="polite">
+            </div>
+
+            <button id="next" class="primary" hidden>
+                Continue
+            </button>
+        </section>
+
+    </div>
+
+    <footer>
+        Educational practice only — not a diagnostic or therapeutic tool.
+    </footer>
+
+</main>
+
+<script src="script.js" defer></script>
+
+</body>
+</html>
