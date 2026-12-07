@@ -194,6 +194,27 @@ let learningHistory = loadHistory();
         const balancedPercent =
             Math.round((balancedScore / cases.length) * 100);
 
+// Record completed learning attempt
+const attempt = {
+    date: new Date().toISOString(),
+    totalQuestions: total,
+    correctAnswers: score,
+    incorrectAnswers: total - score,
+    overallScore: overallPercent,
+    distortionScore: distortionPercent,
+    balancedScore: balancedPercent
+};
+
+// Add attempt to learning history
+learningHistory.push(attempt);
+
+// Save history in browser storage
+const savedSuccessfully = saveHistory(learningHistory);
+
+if (!savedSuccessfully) {
+    console.warn('Learning history could not be saved.');
+}
+
         // Display dashboard
         $('simulation').hidden = true;
         $('dashboard').hidden = false;
