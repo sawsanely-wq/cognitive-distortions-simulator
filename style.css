@@ -319,3 +319,288 @@ footer {
 [hidden] {
     display: none !important;
 }
+
+/* Learning Analytics Dashboard */
+
+.dashboard-summary {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    padding: 28px;
+    background: #f7f5ff;
+    border-radius: 18px;
+    margin: 24px 0;
+}
+
+/* Circular Score Chart */
+
+.score-circle {
+    width: 180px;
+    height: 180px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #e9e4f4;
+}
+
+.score-inner {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#overall-score {
+    font-size: 42px;
+    line-height: 1.2;
+    color: var(--primary);
+}
+
+.score-inner span {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.score-details {
+    flex: 1;
+}
+
+.score-details h3 {
+    margin-top: 0;
+}
+
+/* Statistics Cards */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 24px 0;
+}
+
+.stat-card {
+    background: #f4f0ff;
+    border: 1px solid #e4dcfa;
+    padding: 24px 16px;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.stat-card span {
+    display: block;
+    font-size: 14px;
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 36px;
+    color: var(--primary);
+    margin-top: 8px;
+}
+
+.success-card {
+    background: #e9f8ef;
+    border-color: #b8dfc8;
+}
+
+.success-card strong {
+    color: var(--success);
+}
+
+.error-card {
+    background: #fff0ef;
+    border-color: #efc8c5;
+}
+
+.error-card strong {
+    color: var(--error);
+}
+
+/* Performance Charts */
+
+.performance-item {
+    padding: 18px;
+    background: #f7f8fc;
+    border-radius: 12px;
+    margin-bottom: 16px;
+}
+
+.performance-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.performance-label strong {
+    color: var(--primary);
+}
+
+.performance-item progress {
+    display: block;
+    height: 16px;
+    margin: 0;
+}
+
+#balanced-bar::-webkit-progress-value {
+    background: #2563a6;
+}
+
+#balanced-bar::-moz-progress-bar {
+    background: #2563a6;
+}
+
+/* Personalized Feedback */
+
+.learning-feedback {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.strength-card,
+.improvement-card {
+    padding: 20px;
+    border-radius: 14px;
+}
+
+.strength-card {
+    background: #e9f8ef;
+    border-left: 4px solid var(--success);
+}
+
+.improvement-card {
+    background: #f0ebff;
+    border-left: 4px solid var(--primary);
+}
+
+.strength-card h4 {
+    color: var(--success);
+}
+
+.improvement-card h4 {
+    color: var(--primary);
+}
+
+.learning-feedback h4 {
+    margin-top: 0;
+}
+
+.learning-feedback p {
+    margin-bottom: 0;
+}
+
+/* Recommendations */
+
+#recommendations {
+    background: #edf3fc;
+    padding: 18px 24px;
+    border-radius: 12px;
+    border-left: 4px solid var(--secondary);
+}
+
+#recommendations li {
+    margin-bottom: 10px;
+}
+
+/* Dashboard Buttons */
+
+.dashboard-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.dashboard-actions button {
+    flex: 1;
+    text-align: center;
+    margin: 0;
+}
+
+button.secondary {
+    background: white;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* Answer Review */
+
+#review-section {
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+#review-list {
+    display: grid;
+    gap: 16px;
+}
+
+.review-card {
+    padding: 20px;
+    border-radius: 12px;
+    background: #f7f8fc;
+    border: 1px solid var(--border);
+    overflow-wrap: anywhere;
+}
+
+.review-card h4 {
+    margin-top: 0;
+}
+
+.review-card p {
+    margin: 8px 0;
+}
+
+.correct-review {
+    border-left: 5px solid var(--success);
+}
+
+.incorrect-review {
+    border-left: 5px solid var(--error);
+}
+
+/* Responsive Dashboard */
+
+@media (max-width: 600px) {
+
+    .dashboard-summary {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .learning-feedback {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-actions {
+        flex-direction: column;
+    }
+
+    .performance-label {
+        font-size: 14px;
+    }
+
+    .score-circle {
+        width: 160px;
+        height: 160px;
+    }
+
+    .score-inner {
+        width: 132px;
+        height: 132px;
+    }
+}
