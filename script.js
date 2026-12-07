@@ -20,6 +20,35 @@ async function init() {
 
     const userAnswers = [];
 
+// Local Storage Configuration
+const STORAGE_KEY = 'cognitiveSimulatorHistory';
+
+function loadHistory() {
+    try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        const history = saved ? JSON.parse(saved) : [];
+        return Array.isArray(history) ? history : [];
+    } catch (error) {
+        console.error('Unable to load history:', error);
+        return [];
+    }
+}
+
+function saveHistory(history) {
+    try {
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(history)
+        );
+        return true;
+    } catch (error) {
+        console.error('Unable to save history:', error);
+        return false;
+    }
+}
+
+let learningHistory = loadHistory();
+
     $('progress').max = cases.length * 2;
 
     // Start simulation
