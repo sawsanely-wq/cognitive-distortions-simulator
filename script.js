@@ -327,9 +327,121 @@ if (!savedSuccessfully) {
 
         $('recommendations').replaceChildren(list);
 
-        $('dashboard-heading').focus();
+       renderHistory();
+$('dashboard-heading').focus();
 
     }
+
+// Display learning history
+function renderHistory() {
+
+    const count = learningHistory.length;
+
+    $('attempt-count').textContent = count;
+
+    const bestScore = count
+        ? Math.max(...learningHistory.map(a => a.overallScore))
+        : 0;
+
+    $('best-score').textContent = bestScore + '%';
+
+    // Calculate score improvement
+    const change = count > 1
+        ? learningHistory[count - 1].overallScore -
+          learningHistory[0].overallScore
+        : 0;
+
+    $('improvement').textContent = count > 1
+        ? (change > 0 ? '+' : '') + change + ' pp'
+        : '—';
+
+    $('history-chart').replaceChildren();
+    $('attempt-history').replaceChildren();
+
+    if (!count) {
+
+        $('attempt-history').textContent =
+            'No saved attempts yet.';
+
+        return;
+    }
+
+    learningHistory.forEach((attempt, i) => {
+
+        // Create progress chart
+        const chartRow = document.createElement('div');
+
+        chartRow.className = 'history-chart-row';
+
+        const label = document.createElement('p');
+
+        label.textContent =
+            `Attempt ${i + 1}: ${attempt.overallScore}%`;
+
+        const bar = document.createElement('progress');
+
+        bar.max = 100;
+
+        bar.value = attempt.overallScore;
+
+        bar.setAttribute(
+            'aria-label',
+            `Attempt ${i + 1} score`
+        );
+
+        chartRow.append(label, bar);
+
+        $('history-chart').append(chartRow);
+
+        // Create attempt history card
+        const card = document.createElement('article');
+
+        card.className = 'history-card';
+
+        const heading = document.createElement('h4');
+
+        heading.textContent = `Attempt ${i + 1}`;
+
+        const date = document.createElement('p');
+
+        date.textContent =
+            new Date(attempt.date).toLocaleString();
+
+        const result = document.createElement('p');
+
+        result.textContent =
+            `Score: ${attempt.overallScore}% — ` +
+            `${attempt.correctAnswers} of ` +
+            `${attempt.totalQuestions} correct`;
+
+        card.append(heading, date, result);
+
+        $('attempt-history').append(card);
+
+    });
+
+}
+
+// Clear saved learning history
+$('clear-history').onclick = () => {
+
+    if (confirm('Delete all saved learning history?')) {
+
+        if (saveHistory([])) {
+
+            learningHistory = [];
+
+            renderHistory();
+
+        } else {
+
+            alert('Unable to clear learning history.');
+
+        }
+
+    }
+
+};
 
     // Review learner responses
     $('review').onclick = () => {
