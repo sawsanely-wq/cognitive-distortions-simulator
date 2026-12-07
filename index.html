@@ -18,6 +18,7 @@
     </header>
 
     <!-- Welcome Screen -->
+
     <section id="welcome">
 
         <h2>Welcome to the Psychology Learning Lab</h2>
@@ -45,7 +46,7 @@
             and select the most balanced alternative thought.
         </p>
 
-        <p><strong>Estimated duration:</strong> 5–10 minutes</p>
+        <p><strong>Estimated duration:</strong> 10–15 minutes</p>
 
         <button id="start" class="primary">
             Start Simulation
@@ -54,15 +55,17 @@
     </section>
 
     <!-- Simulation Screen -->
+
     <div id="simulation" hidden>
 
         <p id="status"></p>
 
-        <progress id="progress" max="6" value="0"
+        <progress id="progress" max="20" value="0"
             aria-label="Activity progress">
         </progress>
 
         <section>
+
             <h2 id="heading" tabindex="-1"></h2>
 
             <p id="scenario"></p>
@@ -82,9 +85,172 @@
             <button id="next" class="primary" hidden>
                 Continue
             </button>
+
         </section>
 
     </div>
+
+    <!-- Learning Analytics Dashboard -->
+
+    <section id="dashboard" hidden>
+
+        <h2 id="dashboard-heading" tabindex="-1">
+            Your Learning Dashboard
+        </h2>
+
+        <p>Simulation completed successfully.</p>
+
+        <!-- Overall Performance -->
+
+        <div class="dashboard-summary">
+
+            <div class="score-circle" id="score-circle">
+
+                <div class="score-inner">
+
+                    <strong id="overall-score">0%</strong>
+
+                    <span>Overall Score</span>
+
+                </div>
+
+            </div>
+
+            <div class="score-details">
+
+                <h3>Overall Performance</h3>
+
+                <p id="score-summary"></p>
+
+            </div>
+
+        </div>
+
+        <!-- Performance Statistics -->
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+
+                <span>Total Questions</span>
+
+                <strong id="total-questions">0</strong>
+
+            </div>
+
+            <div class="stat-card success-card">
+
+                <span>Correct Answers</span>
+
+                <strong id="correct-count">0</strong>
+
+            </div>
+
+            <div class="stat-card error-card">
+
+                <span>Incorrect Answers</span>
+
+                <strong id="incorrect-count">0</strong>
+
+            </div>
+
+        </div>
+
+        <!-- Performance by Learning Objective -->
+
+        <h3>Performance by Learning Objective</h3>
+
+        <div class="performance-item">
+
+            <div class="performance-label">
+
+                <span>Identifying Cognitive Distortions</span>
+
+                <strong id="distortion-percent">0%</strong>
+
+            </div>
+
+            <progress id="distortion-bar"
+                max="100" value="0"
+                aria-label="Cognitive distortion identification score">
+            </progress>
+
+        </div>
+
+        <div class="performance-item">
+
+            <div class="performance-label">
+
+                <span>Selecting Balanced Thoughts</span>
+
+                <strong id="balanced-percent">0%</strong>
+
+            </div>
+
+            <progress id="balanced-bar"
+                max="100" value="0"
+                aria-label="Balanced thoughts selection score">
+            </progress>
+
+        </div>
+
+        <!-- Personalized Learning Feedback -->
+
+        <h3>Personalized Learning Feedback</h3>
+
+        <div class="learning-feedback">
+
+            <div class="strength-card">
+
+                <h4>Strengths</h4>
+
+                <p id="strength-feedback"></p>
+
+            </div>
+
+            <div class="improvement-card">
+
+                <h4>Areas for Improvement</h4>
+
+                <p id="improvement-feedback"></p>
+
+            </div>
+
+        </div>
+
+        <!-- Learning Recommendations -->
+
+        <h3>Recommended Next Steps</h3>
+
+        <div id="recommendations"></div>
+
+        <!-- Dashboard Actions -->
+
+        <div class="dashboard-actions">
+
+            <button id="restart" class="primary">
+                Try Again
+            </button>
+
+            <button id="review" class="secondary">
+                Review Answers
+            </button>
+
+        </div>
+
+        <!-- Answer Review -->
+
+        <div id="review-section" hidden>
+
+            <h3 id="review-heading" tabindex="-1">
+                Review Your Answers
+            </h3>
+
+            <div id="review-list"></div>
+
+        </div>
+
+    </section>
 
     <footer>
         Educational practice only — not a diagnostic or therapeutic tool.
