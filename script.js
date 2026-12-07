@@ -1,7 +1,7 @@
 
 async function init() {
 
-    // Load scenario data from JSON
+    // Load scenario data
     const response = await fetch('./scenarios.json');
 
     if (!response.ok) {
@@ -9,27 +9,27 @@ async function init() {
     }
 
     const cases = await response.json();
+    const $ = id => document.getElementById(id);
 
+    // Initialize learning data
     let index = 0;
     let phase = 0;
     let score = 0;
+    let distortionScore = 0;
+    let balancedScore = 0;
 
-    const $ = id => document.getElementById(id);
+    const userAnswers = [];
 
-    // Set the total number of questions
     $('progress').max = cases.length * 2;
 
-    // Start the simulation
+    // Start simulation
     $('start').addEventListener('click', () => {
-
         $('welcome').hidden = true;
         $('simulation').hidden = false;
-
         render();
-
     });
 
-    // Display the current scenario
+    // Render current question
     function render() {
 
         const c = cases[index];
@@ -51,29 +51,44 @@ async function init() {
         $('next').hidden = true;
         $('options').replaceChildren();
 
-        const choices = phase
-            ? c.alternatives
-            : c.choices;
+        const choices = phase ? c.alternatives : c.choices;
+        const answer = phase ? c.balanced : c.answer;
 
-        const answer = phase
-            ? c.balanced
-            : c.answer;
-
-        // Create interactive answer buttons
         choices.forEach((choice, i) => {
 
-            const b = document.createElement('button');
+            const button = document.createElement('button');
 
-            b.textContent = choice;
+            button.textContent = choice;
 
-            b.onclick = () => {
+            button.onclick = () => {
 
-                // Calculate score
-                if (i === answer) {
+                const isCorrect = i === answer;
+
+                // Track performance
+                if (isCorrect) {
+
                     score++;
+
+                    if (phase === 0) {
+                        distortionScore++;
+                    } else {
+                        balancedScore++;
+                    }
                 }
 
-                // Highlight correct and incorrect answers
+                // Store learner responses
+                userAnswers.push({
+                    scenario: c.title,
+                    question: $('question').textContent,
+                    selected: choice,
+                    correctAnswer: choices[answer],
+                    isCorrect: isCorrect,
+                    explanation: phase
+                        ? 'A balanced thought acknowledges uncertainty without extreme conclusions.'
+                        : c.explanation
+                });
+
+                // Highlight answers
                 [...$('options').children].forEach((el, j) => {
 
                     el.disabled = true;
@@ -82,15 +97,15 @@ async function init() {
                         el.classList.add('correct');
                     }
 
-                    if (j === i && i !== answer) {
+                    if (j === i && !isCorrect) {
                         el.classList.add('incorrect');
                     }
 
                 });
 
-                // Display explanatory feedback
+                // Provide immediate feedback
                 $('feedback').textContent =
-                    (i === answer
+                    (isCorrect
                         ? 'Correct. '
                         : 'Not quite. Correct answer: ' +
                           choices[answer] + '. ') +
@@ -106,7 +121,7 @@ async function init() {
 
             };
 
-            $('options').append(b);
+            $('options').append(button);
 
         });
 
@@ -114,7 +129,7 @@ async function init() {
 
     }
 
-    // Navigate between questions and scenarios
+    // Navigate through the simulation
     $('next').onclick = () => {
 
         if (phase === 0) {
@@ -130,44 +145,195 @@ async function init() {
 
         } else {
 
-            showResults();
+            showDashboard();
 
         }
 
     };
 
-    // Display final learning results
-    function showResults() {
+    // Generate learning analytics
+    function showDashboard() {
 
-        $('progress').value = cases.length * 2;
+        const total = cases.length * 2;
 
-        $('status').textContent = 'Activity complete';
+        const overallPercent =
+            Math.round((score / total) * 100);
 
-        $('heading').textContent = 'Your results';
+        const distortionPercent =
+            Math.round((distortionScore / cases.length) * 100);
 
-        $('scenario').textContent =
-            `You answered ${score} of ${cases.length * 2} questions correctly.`;
+        const balancedPercent =
+            Math.round((balancedScore / cases.length) * 100);
 
-        $('thought').hidden = true;
+        // Display dashboard
+        $('simulation').hidden = true;
+        $('dashboard').hidden = false;
 
-        $('question').textContent =
-            'Remember: identify the automatic thought, examine the evidence, and consider a balanced alternative.';
+        // Overall score
+        $('overall-score').textContent =
+            overallPercent + '%';
 
-        $('options').replaceChildren();
+        $('score-summary').textContent =
+            `You answered ${score} out of ${total} questions correctly.`;
 
-        $('feedback').textContent = '';
+        // Circular score visualization
+        $('score-circle').style.background =
+            `conic-gradient(
+                #6342ac ${overallPercent}%,
+                #e9e4f4 ${overallPercent}%
+            )`;
 
-        $('next').textContent = 'Try again';
+        // Statistics
+        $('total-questions').textContent = total;
+        $('correct-count').textContent = score;
+        $('incorrect-count').textContent = total - score;
 
-        $('next').onclick = () => location.reload();
+        // Learning objective performance
+        $('distortion-percent').textContent =
+            distortionPercent + '%';
 
-        $('heading').focus();
+        $('balanced-percent').textContent =
+            balancedPercent + '%';
+
+        $('distortion-bar').value = distortionPercent;
+        $('balanced-bar').value = balancedPercent;
+
+        // Personalized learning feedback
+        if (distortionPercent >= 80 &&
+            balancedPercent >= 80) {
+
+            $('strength-feedback').textContent =
+                'Strong performance in both identifying cognitive distortions and selecting balanced thoughts.';
+
+            $('improvement-feedback').textContent =
+                'Continue practicing with more complex real-life scenarios.';
+
+        } else if (distortionPercent > balancedPercent) {
+
+            $('strength-feedback').textContent =
+                'Identifying cognitive distortions was your stronger skill in this activity.';
+
+            $('improvement-feedback').textContent =
+                'Focus on developing realistic and balanced alternative thoughts.';
+
+        } else if (balancedPercent > distortionPercent) {
+
+            $('strength-feedback').textContent =
+                'Selecting balanced thoughts was your stronger skill in this activity.';
+
+            $('improvement-feedback').textContent =
+                'Practice distinguishing between different cognitive distortion categories.';
+
+        } else {
+
+            $('strength-feedback').textContent =
+                'Your performance was similar across both learning objectives.';
+
+            $('improvement-feedback').textContent =
+                'Review both cognitive distortion categories and balanced thinking strategies.';
+
+        }
+
+        // Dynamic learning recommendations
+        const recommendations = [];
+
+        if (distortionPercent < 80) {
+            recommendations.push(
+                'Review the definitions and examples of cognitive distortions.'
+            );
+        }
+
+        if (balancedPercent < 80) {
+            recommendations.push(
+                'Practice examining evidence and generating balanced alternative thoughts.'
+            );
+        }
+
+        if (overallPercent < 100) {
+            recommendations.push(
+                'Review your incorrect answers and their explanations.'
+            );
+        }
+
+        if (overallPercent >= 80) {
+            recommendations.push(
+                'Apply your knowledge to more complex academic and everyday scenarios.'
+            );
+        }
+
+        recommendations.push(
+            'Repeat the simulation to reinforce your learning.'
+        );
+
+        const list = document.createElement('ul');
+
+        recommendations.forEach(item => {
+
+            const li = document.createElement('li');
+            li.textContent = item;
+            list.append(li);
+
+        });
+
+        $('recommendations').replaceChildren(list);
+
+        $('dashboard-heading').focus();
 
     }
 
+    // Review learner responses
+    $('review').onclick = () => {
+
+        $('review-section').hidden = false;
+        $('review-list').replaceChildren();
+
+        userAnswers.forEach((answer, i) => {
+
+            const card = document.createElement('article');
+
+            card.className = answer.isCorrect
+                ? 'review-card correct-review'
+                : 'review-card incorrect-review';
+
+            const heading = document.createElement('h4');
+
+            heading.textContent =
+                `${i + 1}. ${answer.scenario}`;
+
+            card.append(heading);
+
+            const details = [
+                answer.question,
+                `Your answer: ${answer.selected}`,
+                `Correct answer: ${answer.correctAnswer}`,
+                answer.isCorrect ? 'Result: Correct' : 'Result: Incorrect',
+                answer.explanation
+            ];
+
+            details.forEach(detail => {
+
+                const p = document.createElement('p');
+                p.textContent = detail;
+                card.append(p);
+
+            });
+
+            $('review-list').append(card);
+
+        });
+
+        $('review-heading').focus();
+
+    };
+
+    // Restart simulation
+    $('restart').onclick = () => {
+        location.reload();
+    };
+
 }
 
-// Initialize the application and handle loading errors
+// Initialize application
 init().catch(error => {
 
     console.error(error);
